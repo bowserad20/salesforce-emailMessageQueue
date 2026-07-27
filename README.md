@@ -1,8 +1,14 @@
 # Email Queue via Platform Events
 
-A small Salesforce package that lets Flows (or Apex) send batches of templated emails
+A small Salesforce package that lets Flows (and beyond) send batches of templated emails
 asynchronously, without blocking on `Messaging.sendEmail` or worrying about governor limits in
 the calling transaction.
+
+Emails can be initiated via Invocable action, allowing compatibility with:
+- Flows
+- REST API
+- Agentforce Agents
+- Headless 360 MCPs
 
 ## Why
 
