@@ -7,10 +7,10 @@ the calling transaction.
 ## Why
 
 Sending email directly from a Flow or a synchronous Apex transaction ties the caller to Salesforce's
-per-transaction email limits and to whatever latency the mail send takes. This package decouples
-"decide to send an email" from "actually send it" using a Platform Event: the caller publishes one
-lightweight event per email and returns immediately, and a trigger handler processes the events
-(individually or in bulk) and sends the real email.
+per-transaction email limits and to whatever latency the mail send takes. This can lead to CPU Limit, Row Lock, and other errors.
+
+In general system design, a Message Queue would be used to decouple the "decide to send an email" request from the "actually send it" logic. This package achieves that design on Salesforce using a Platform Event: the caller publishes one
+lightweight event per email and returns immediately, and an Apex handler processes the events and sends the real email.
 
 ## How it works
 
@@ -83,7 +83,7 @@ sf project deploy start --source-dir force-app
 After deploying, set `Default_Org_Wide_Email__c` on the `Email_Queue_Settings__mdt.Default` record
 if you want a default sender other than the running user.
 
-## Testing
+## Unit Testing
 
 `TestSendEmailBatch` covers the invocable → platform event → trigger → send pipeline, including
 the failure-logging path via a `testLogger` seam (`@TestVisible` static field on
@@ -94,10 +94,8 @@ the failure-logging path via a `testLogger` seam (`@TestVisible` static field on
 sf apex run test --class-names TestSendEmailBatch --result-format human
 ```
 
-## Limitations
+## Current Limitations
 
 - Template resolution matches on `EmailTemplate.DeveloperName` or `Name`; if two templates share a
   name across folders, the handler's SOQL query has no way to disambiguate.
-- Platform event delivery is asynchronous and at-least-once — in rare retry scenarios an event
-  could be redelivered, which would send the same email twice. This package doesn't currently
-  dedupe.
+- Does not circumvent the org's daily email limits. If this limit is reached, the emails will fail and be logged.
