@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Default_Org_Wide_Email__c</fullName>
+    <description>Address of the OrgWideEmailAddress to use when a Send_Email__e event does not specify Org_Wide_Email_Address_Id__c. Must match the Address of an existing, verified Org-Wide Email Address in this org. Leave blank to send from the running user's default address.</description>
+    <label>Default Org-Wide Email Address</label>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Save_As_Activity__c</fullName>
+    <description>Whether to log the sent email as an activity on the related record.</description>
+    <defaultValue>false</defaultValue>
+    <label>Save As Activity</label>
+    <type>Checkbox</type>
+</CustomField>
